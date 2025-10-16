@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alunos</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        nav { margin-bottom: 20px; }
+        a { margin-right: 15px; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/alunos">Alunos</a>
+        <a href="/professores">Professores</a>
+        <a href="/disciplinas">Disciplinas</a>
+        <a href="/atestado">Atestado</a>
+        <a href="/logout">Sair</a>
+    </nav>
+
+    <h1>Alunos Cadastrados</h1>
+    <table>
+        <tr>
+            <th>Nome</th>
+            <th>Endereço</th>
+            <th>Telefone</th>
+        </tr>
+        {% for aluno in alunos %}
+        <tr>
+            <td>{{ aluno.nome }}</td>
+            <td>{{ aluno.rua }}, {{ aluno.numero }} - {{ aluno.bairro }}, {{ aluno.cidade }}/{{ aluno.estado }}</td>
+            <td>{{ aluno.telefone }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

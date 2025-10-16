@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Atestado</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        nav { margin-bottom: 20px; }
+        a { margin-right: 15px; text-decoration: none; }
+        .aluno { margin-bottom: 40px; }
+        .aprovado { color: green; }
+        .reprovado { color: red; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/alunos">Alunos</a>
+        <a href="/professores">Professores</a>
+        <a href="/disciplinas">Disciplinas</a>
+        <a href="/atestado">Atestado</a>
+        <a href="/logout">Sair</a>
+    </nav>
+
+    <h1>Atestado de Matrícula</h1>
+
+    {% for aluno_nome, disciplinas in alunos.items() %}
+    <div class="aluno">
+        <h2>Aluno: {{ aluno_nome }}</h2>
+        
+        <table>
+            <tr>
+                <th>Disciplina</th>
+                <th>Professor</th>
+                <th>Horário</th>
+                <th>Nota 1</th>
+                <th>Nota 2</th>
+                <th>Nota 3</th>
+                <th>Nota 4</th>
+                <th>Média</th>
+                <th>Situação</th>
+            </tr>
+            {% for disc in disciplinas %}
+            <tr>
+                <td>{{ disc.disciplina }}</td>
+                <td>{{ disc.professor }}</td>
+                <td>{{ disc.horario }}</td>
+                <td>{{ disc.notas[0] or '-' }}</td>
+                <td>{{ disc.notas[1] or '-' }}</td>
+                <td>{{ disc.notas[2] or '-' }}</td>
+                <td>{{ disc.notas[3] or '-' }}</td>
+                <td>
+                    {% if disc.notas[0] and disc.notas[1] and disc.notas[2] and disc.notas[3] %}
+                    {% set media = (disc.notas[0] + disc.notas[1] + disc.notas[2] + disc.notas[3]) / 4 %}
+                    {{ "%.1f"|format(media) }}
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+                <td>
+                    {% if disc.notas[0] and disc.notas[1] and disc.notas[2] and disc.notas[3] %}
+                    {% set media = (disc.notas[0] + disc.notas[1] + disc.notas[2] + disc.notas[3]) / 4 %}
+                    {% if media >= 6 %}
+                    <span class="aprovado">Aprovado</span>
+                    {% else %}
+                    <span class="reprovado">Reprovado</span>
+                    {% endif %}
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endfor %}
+</body>
+</html>

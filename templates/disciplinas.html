@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disciplinas</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        nav { margin-bottom: 20px; }
+        a { margin-right: 15px; text-decoration: none; }
+        .disciplina { margin-bottom: 40px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="/alunos">Alunos</a>
+        <a href="/professores">Professores</a>
+        <a href="/disciplinas">Disciplinas</a>
+        <a href="/atestado">Atestado</a>
+        <a href="/logout">Sair</a>
+    </nav>
+
+    <h1>Relatório de Disciplinas</h1>
+
+    {% for disciplina_nome, dados in disciplinas.items() %}
+    <div class="disciplina">
+        <h2>{{ disciplina_nome }}</h2>
+        <p><strong>Horário:</strong> {{ dados.horario }}</p>
+        <p><strong>Professor:</strong> {{ dados.professor }}</p>
+        
+        <table>
+            <tr>
+                <th>Aluno</th>
+                <th>Nota 1</th>
+                <th>Nota 2</th>
+                <th>Nota 3</th>
+                <th>Nota 4</th>
+                <th>Média</th>
+            </tr>
+            {% for aluno in dados.alunos %}
+            <tr>
+                <td>{{ aluno.nome }}</td>
+                <td>{{ aluno.notas[0] or '-' }}</td>
+                <td>{{ aluno.notas[1] or '-' }}</td>
+                <td>{{ aluno.notas[2] or '-' }}</td>
+                <td>{{ aluno.notas[3] or '-' }}</td>
+                <td>
+                    {% if aluno.notas[0] and aluno.notas[1] and aluno.notas[2] and aluno.notas[3] %}
+                    {{ "%.1f"|format((aluno.notas[0] + aluno.notas[1] + aluno.notas[2] + aluno.notas[3]) / 4) }}
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endfor %}
+</body>
+</html>
